@@ -597,6 +597,69 @@ export const blogArticles: BlogArticle[] = [
       { question: "O que faço primeiro se fui burlado?", answer: "Contacta o banco de imediato, muda palavras-passe partilhadas e guarda as provas para apresentar queixa." },
     ],
   },
+  {
+    slug: "/blog/mudar-de-televisao-iptv/",
+    title: "Mudar de televisão sem perder o IPTV: guia passo a passo",
+    seoTitle: "Mudar de TV e Manter o IPTV: Passo a Passo",
+    description: "Vais mudar de televisão? Segue 10 passos para levar o IPTV para a TV nova: guardar dados, reativar a app, recuperar favoritos e limpar a TV antiga.",
+    keyword: "mudar de televisão iptv",
+    publishedAt: "2026-12-20T08:00:00Z",
+    updatedAt: "2026-12-20T08:00:00Z",
+    image: "/images/blog/mudar-de-televisao-iptv.webp",
+    imageAlt: "Mudar de televisão com IPTV: televisão nova na parede e a antiga encostada, com o comando e um bloco de notas com os passos",
+    summary: "Para mudar de televisão sem perder o IPTV, guarda primeiro os dados de acesso e os favoritos na TV antiga, confirma se a app que usas fica presa ao aparelho (endereço MAC ou Device ID) e instala na TV nova uma app da loja oficial desse sistema. No fim, termina a sessão e repõe a TV antiga antes de a vender ou oferecer. Conta com 20 a 30 minutos.",
+    sections: [
+      { heading: "O que precisas antes de começar?", paragraphs: [
+        "Separa cinco minutos com a televisão antiga ainda ligada. Quase todos os problemas desta mudança vêm de desligar a TV antiga antes de copiar o que lá estava.",
+      ], list: [
+        "Os dados de acesso: utilizador, palavra-passe e endereço do servidor, ou o link da lista M3U.",
+        "O nome da app que usas e, se tiver, o endereço MAC ou o Device ID que aparece no ecrã inicial.",
+        "Uma fotografia da tua lista de favoritos, se a app não permitir exportá-la.",
+        "O modelo exato da televisão nova, que está na caixa ou na etiqueta atrás.",
+      ] },
+      { heading: "Passos 1 a 3: guardar tudo na televisão antiga", paragraphs: [
+        "Faz estes três passos pela ordem. Guarda os dados num gestor de palavras-passe ou num papel em casa, nunca numa conversa partilhada.",
+      ], list: [
+        "Passo 1 — Abre a app e anota os dados de acesso. Se não os encontras, pede-os ao teu fornecedor antes de mudares; com a TV antiga ainda a funcionar, é mais fácil confirmarem que a conta é tua.",
+        "Passo 2 — Fotografa o ecrã inicial da app, onde costuma aparecer o MAC ou o Device ID. Vais precisar dele se a licença da app estiver associada a esta televisão.",
+        "Passo 3 — Exporta ou fotografa os favoritos e anota o desvio horário do guia (EPG), se o tinhas ajustado.",
+      ], ordered: true },
+      { heading: "A licença da app passa para a televisão nova?", paragraphs: [
+        "Depende de como a app é ativada. Algumas ativações ficam presas ao endereço MAC da televisão e não passam para outra; outras usam uma conta ou um código próprio. Confirma na tabela antes de pagares uma nova ativação.",
+        "Este é o ponto que mais surpreende quem muda de TV. Fornecedores como o [IPTV PT](https://www.iptv-pt.pt/) avisam no próprio site que a licença da Smart IPTV fica associada à televisão onde foi ativada; o mesmo vale para outras apps ativadas por MAC. A tua subscrição continua válida, mas a licença da app é um produto à parte.",
+      ], table: { head: ["Como a app é ativada", "Exemplos", "O que acontece na TV nova"], rows: [
+        ["Por endereço MAC da TV", "Smart IPTV", "A licença fica na TV antiga. Na nova, é preciso nova ativação."],
+        ["Por Device ID e Device Key da app", "IBO Player", "Cada aparelho tem o seu código. Confirma no site do programador se permite transferir."],
+        ["Login com os dados do fornecedor", "IPTV Smarters Pro", "Basta instalar e introduzir os mesmos dados."],
+        ["App só para Android TV / Google TV", "TiviMate", "Não existe em Samsung nem LG. Nessas marcas tens de escolher outra app."],
+      ] }, links: [link("Smart IPTV", "/apps/smart-iptv/"), link("IBO Player", "/apps/ibo-player/"), link("TiviMate", "/apps/tivimate/")] },
+      { heading: "Passos 4 a 7: configurar a televisão nova", paragraphs: [
+        "Liga a televisão nova à internet antes de instalar qualquer app. Se puderes, usa cabo de rede na primeira configuração; elimina o Wi-Fi como causa se algo falhar.",
+      ], list: [
+        "Passo 4 — Identifica o sistema: Samsung usa Tizen, LG usa webOS e muitas Sony, TCL ou Philips usam Google TV. A app que tinhas pode não existir no sistema novo.",
+        "Passo 5 — Instala a app a partir da loja oficial da televisão. Não instales ficheiros enviados por chat.",
+        "Passo 6 — Introduz os dados de acesso que guardaste no passo 1. Se a app pedir ativação por MAC, usa o MAC da televisão nova, não o da antiga.",
+        "Passo 7 — Atualiza a lista de canais e o guia, e acerta o desvio horário do EPG.",
+      ], ordered: true, links: [link("IPTV na Samsung", "/dispositivos/iptv-samsung/"), link("IPTV na LG", "/dispositivos/iptv-lg/"), link("Melhor app para Smart TV", "/blog/melhor-app-iptv-smart-tv/")] },
+      { heading: "Passos 8 a 10: testar e limpar a televisão antiga", paragraphs: [
+        "Não dês a mudança por terminada no primeiro canal que abre. Testa à noite e só depois trata da televisão antiga.",
+      ], list: [
+        "Passo 8 — Refaz os favoritos e testa três canais que vês todos os dias entre as 20h e as 23h, quando há mais gente ligada.",
+        "Passo 9 — Confirma os ecrãs em simultâneo: se a TV antiga continuar ligada noutra divisão, conta como mais um ecrã no teu plano.",
+        "Passo 10 — Antes de vender ou oferecer a TV antiga, termina a sessão na app, desinstala-a e faz a reposição de fábrica. Assim ninguém fica com os teus dados de acesso.",
+      ], ordered: true, links: [link("Vários ecrãs em simultâneo", "/blog/iptv-varios-ecras/"), link("Erro de credenciais", "/suporte/erro-credenciais/")] },
+      { heading: "E se algo não funcionar na televisão nova?", paragraphs: [
+        "Se a app diz que os dados estão errados, volta a escrevê-los com atenção a maiúsculas e espaços; é o erro mais comum. Se os canais abrem mas o guia está vazio ou com horas trocadas, revê o EPG antes de reinstalar.",
+        "Se nada abre, testa a mesma conta no telemóvel. Se funciona no telemóvel, o problema está na app ou na rede da televisão nova, não na subscrição.",
+      ], links: [link("O IPTV não funciona", "/suporte/iptv-nao-funciona/"), link("Guia EPG", "/guias/epg/")] },
+    ],
+    faq: [
+      { question: "Perco a subscrição IPTV se mudar de televisão?", answer: "Não. A subscrição é tua e continua válida. O que pode ficar na televisão antiga é a licença de algumas apps, ativadas pelo endereço MAC." },
+      { question: "Tenho de pagar outra vez a ativação da app?", answer: "Se a app é ativada pelo MAC da televisão, normalmente sim. Apps com login direto com os dados do fornecedor não precisam de nova ativação." },
+      { question: "Como passo os favoritos para a televisão nova?", answer: "Exporta-os se a app permitir. Se não, fotografa a lista na TV antiga e volta a marcá-los na nova; demora poucos minutos." },
+      { question: "O que faço à televisão antiga?", answer: "Termina a sessão na app, desinstala-a e faz a reposição de fábrica antes de a vender ou oferecer." },
+    ],
+  },
 ];
 
 export function getBlogArticle(slug: string) {

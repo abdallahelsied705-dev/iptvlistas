@@ -17,6 +17,7 @@ const A = {
   apps: "/blog/melhor-app-iptv-smart-tv/",
   equip: "/blog/firestick-box-ou-smart-tv/",
   burlas: "/blog/burlas-iptv/",
+  tv: "/blog/mudar-de-televisao-iptv/",
 } as const;
 
 /** Artigos relacionados entre si (sempre 3, sem o próprio). */
@@ -25,9 +26,10 @@ const relatedArticles: Record<string, string[]> = {
   [A.preco]: [A.ecras, A.melhor, A.equip],
   [A.teste]: [A.melhor, A.apps, A.burlas],
   [A.ecras]: [A.preco, A.equip, A.teste],
-  [A.apps]: [A.equip, A.teste, A.ecras],
-  [A.equip]: [A.apps, A.ecras, A.preco],
+  [A.apps]: [A.equip, A.tv, A.teste],
+  [A.equip]: [A.apps, A.tv, A.ecras],
   [A.burlas]: [A.melhor, A.teste, A.preco],
+  [A.tv]: [A.apps, A.equip, A.ecras],
 };
 
 /** Páginas práticas ligadas a cada artigo. */
@@ -70,6 +72,13 @@ const articlePages: Record<string, { label: string; href: string }[]> = {
     { label: "TiviMate", href: "/apps/tivimate/" },
     { label: "Instalar IPTV no Firestick", href: "/guias/instalar-iptv-no-firestick/" },
   ],
+  [A.tv]: [
+    { label: "IPTV na Samsung", href: "/dispositivos/iptv-samsung/" },
+    { label: "IPTV na LG", href: "/dispositivos/iptv-lg/" },
+    { label: "Smart IPTV", href: "/apps/smart-iptv/" },
+    { label: "IBO Player", href: "/apps/ibo-player/" },
+    { label: "Problemas na Smart TV", href: "/suporte/problemas-smart-tv/" },
+  ],
   [A.burlas]: [
     { label: "Política de reembolso", href: "/politica-reembolso/" },
     { label: "Termos e condições", href: "/termos/" },
@@ -87,11 +96,11 @@ function articlesForRoute(route: RouteDefinition): string[] {
   if (slug === "/precos/" || slug === "/subscricao-iptv/") return [A.preco, A.ecras, A.melhor];
   if (slug === "/comprar-iptv/") return [A.burlas, A.preco, A.teste];
   if (slug === "/reseller/") return [A.preco, A.melhor, A.burlas];
-  if (slug.startsWith("/dispositivos/iptv-samsung") || slug.startsWith("/dispositivos/iptv-lg") || slug.startsWith("/dispositivos/iptv-smart-tv")) return [A.apps, A.equip, A.teste];
+  if (slug.startsWith("/dispositivos/iptv-samsung") || slug.startsWith("/dispositivos/iptv-lg") || slug.startsWith("/dispositivos/iptv-smart-tv")) return [A.apps, A.tv, A.equip];
   switch (route.type) {
     case "money": return [A.melhor, A.preco, A.teste];
     case "device": return [A.equip, A.apps, A.ecras];
-    case "app": return [A.apps, A.equip, A.teste];
+    case "app": return [A.apps, A.tv, A.teste];
     case "guide": return [A.teste, A.equip, A.apps];
     case "support": return [A.teste, A.equip, A.apps];
     case "comparison": return [A.melhor, A.preco, A.burlas];
@@ -103,11 +112,13 @@ function articlesForRoute(route: RouteDefinition): string[] {
 
 const bySlug = new Map(blogArticles.map((a) => [a.slug, a]));
 const toCards = (slugs: string[]) => slugs.map((s) => bySlug.get(s)).filter((a): a is (typeof blogArticles)[number] => Boolean(a));
+/** Só artigos já publicados (os agendados aparecem no dia, sem ligações quebradas antes). */
+const isLive = (a: (typeof blogArticles)[number]) => new Date(a.publishedAt).getTime() <= Date.now();
 
 export function getRelatedArticles(route: RouteDefinition) {
   if (route.slug === "/blog/") return [];
   const slugs = relatedArticles[route.slug] ?? articlesForRoute(route);
-  return toCards(slugs.filter((s) => s !== route.slug));
+  return toCards(slugs.filter((s) => s !== route.slug)).filter(isLive);
 }
 
 export function getArticlePages(slug: string) {
@@ -126,4 +137,5 @@ export const articleShortLabels: Record<string, string> = {
   [A.equip]: "Stick, box ou Smart TV",
   [A.burlas]: "Evitar burlas IPTV",
   [A.ecras]: "IPTV em vários ecrãs",
+  [A.tv]: "Mudar de televisão",
 };

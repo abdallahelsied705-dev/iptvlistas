@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { getChildRoutes, getRoute, type RouteDefinition } from "@/config/routes";
@@ -16,6 +17,23 @@ import { offer, trialShort } from "@/config/offer";
 import { getArticlePages, getRelatedArticles } from "@/config/internal-links";
 import { RelatedArticles } from "@/components/content/RelatedArticles";
 import { trialMessage } from "@/config/pricing";
+
+const INLINE_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+/** Texto com ligações em formato [texto](url): internas via Link, externas como <a>. */
+function InlineText({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(INLINE_LINK)) {
+    const [whole, label, href] = match;
+    const start = match.index ?? 0;
+    if (start > last) parts.push(text.slice(last, start));
+    parts.push(href.startsWith("/") ? <Link key={start} href={href}>{label}</Link> : <a key={start} href={href}>{label}</a>);
+    last = start + whole.length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
 
 function sectionId(heading: string, index: number) {
   const value = heading.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -130,11 +148,11 @@ export function PageTemplate({ route }: { route: RouteDefinition }) {
           {content.sections.map((section, index) => (
             <section id={sectionId(section.heading, index)} key={`${section.heading}-${index}`}>
               <h2>{section.heading}</h2>
-              {section.paragraphs.map((p) => <p key={p}>{p}</p>)}
+              {section.paragraphs.map((p) => <p key={p}><InlineText text={p} /></p>)}
               {section.list?.length ? (
                 section.ordered
-                  ? <ol className="prose-list">{section.list.map((item) => <li key={item}>{item}</li>)}</ol>
-                  : <ul className="prose-list">{section.list.map((item) => <li key={item}>{item}</li>)}</ul>
+                  ? <ol className="prose-list">{section.list.map((item) => <li key={item}><InlineText text={item} /></li>)}</ol>
+                  : <ul className="prose-list">{section.list.map((item) => <li key={item}><InlineText text={item} /></li>)}</ul>
               ) : null}
               {section.table ? (
                 <div className="table-wrap">
