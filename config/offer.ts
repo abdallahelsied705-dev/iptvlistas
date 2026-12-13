@@ -8,9 +8,9 @@ export type ScreenCount = 1 | 2 | 3 | 4;
 export type DurationMonths = 1 | 3 | 6 | 12;
 
 export const offer = {
-  whatsapp: "212710141872",
+  whatsapp: "212707711512",
   /** Número formatado para mostrar no site. */
-  whatsappDisplay: "+212 710 141 872",
+  whatsappDisplay: "+212 707 711 512",
   channels: 34000,
   vod: 130000,
   quality: "4K, Full HD e HD",
