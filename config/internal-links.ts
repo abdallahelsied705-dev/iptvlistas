@@ -18,18 +18,22 @@ const A = {
   equip: "/blog/firestick-box-ou-smart-tv/",
   burlas: "/blog/burlas-iptv/",
   tv: "/blog/mudar-de-televisao-iptv/",
+  smart: "/blog/iptv-smarters-pro-definicoes/",
+  catch: "/blog/catch-up-iptv-explicado-simples/",
 } as const;
 
 /** Artigos relacionados entre si (sempre 3, sem o próprio). */
 const relatedArticles: Record<string, string[]> = {
   [A.melhor]: [A.teste, A.preco, A.burlas],
   [A.preco]: [A.ecras, A.melhor, A.equip],
-  [A.teste]: [A.melhor, A.apps, A.burlas],
+  [A.teste]: [A.melhor, A.catch, A.burlas],
   [A.ecras]: [A.preco, A.equip, A.teste],
-  [A.apps]: [A.equip, A.tv, A.teste],
+  [A.apps]: [A.equip, A.tv, A.smart],
   [A.equip]: [A.apps, A.tv, A.ecras],
   [A.burlas]: [A.melhor, A.teste, A.preco],
   [A.tv]: [A.apps, A.equip, A.ecras],
+  [A.smart]: [A.apps, A.equip, A.catch],
+  [A.catch]: [A.smart, A.apps, A.teste],
 };
 
 /** Páginas práticas ligadas a cada artigo. */
@@ -79,6 +83,18 @@ const articlePages: Record<string, { label: string; href: string }[]> = {
     { label: "IBO Player", href: "/apps/ibo-player/" },
     { label: "Problemas na Smart TV", href: "/suporte/problemas-smart-tv/" },
   ],
+  [A.smart]: [
+    { label: "App IPTV Smarters Pro", href: "/apps/iptv-smarters-pro/" },
+    { label: "TiviMate", href: "/apps/tivimate/" },
+    { label: "Guia de programação (EPG)", href: "/guias/epg/" },
+    { label: "Resolver buffering", href: "/suporte/buffering/" },
+  ],
+  [A.catch]: [
+    { label: "Guia de programação (EPG)", href: "/guias/epg/" },
+    { label: "TiviMate", href: "/apps/tivimate/" },
+    { label: "App IPTV Smarters Pro", href: "/apps/iptv-smarters-pro/" },
+    { label: "Pedir teste grátis", href: "/teste-iptv/" },
+  ],
   [A.burlas]: [
     { label: "Política de reembolso", href: "/politica-reembolso/" },
     { label: "Termos e condições", href: "/termos/" },
@@ -100,8 +116,8 @@ function articlesForRoute(route: RouteDefinition): string[] {
   switch (route.type) {
     case "money": return [A.melhor, A.preco, A.teste];
     case "device": return [A.equip, A.apps, A.ecras];
-    case "app": return [A.apps, A.tv, A.teste];
-    case "guide": return [A.teste, A.equip, A.apps];
+    case "app": return [A.smart, A.apps, A.tv];
+    case "guide": return [A.teste, A.catch, A.apps];
     case "support": return [A.teste, A.equip, A.apps];
     case "comparison": return [A.melhor, A.preco, A.burlas];
     case "legal": return [A.burlas, A.teste, A.melhor];
@@ -138,4 +154,6 @@ export const articleShortLabels: Record<string, string> = {
   [A.burlas]: "Evitar burlas IPTV",
   [A.ecras]: "IPTV em vários ecrãs",
   [A.tv]: "Mudar de televisão",
+  [A.smart]: "Definições do Smarters",
+  [A.catch]: "Catch-up explicado",
 };
